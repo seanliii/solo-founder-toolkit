@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solo Founder AI Toolkit</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0a0a0f;color:#e4e4e7;min-height:100vh;padding:2rem 1rem}
+.container{max-width:1200px;margin:0 auto}
+h1{text-align:center;font-size:2.2rem;background:linear-gradient(135deg,#6366f1,#8b5cf6,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+.subtitle{text-align:center;color:#71717a;font-size:.95rem;margin-bottom:2.5rem}
+.categories{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;margin-bottom:2rem}
+.category{background:#18181b;border:1px solid #27272a;border-radius:12px;padding:1.25rem;transition:border-color .2s}
+.category:hover{border-color:#3f3f46}
+.cat-header{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;font-size:1.05rem;font-weight:600;color:#a1a1aa}
+.cat-header span{font-size:1.2rem}
+.tool-card{display:flex;align-items:center;gap:.75rem;padding:.75rem;border-radius:8px;cursor:pointer;transition:background .2s;margin-bottom:.5rem}
+.tool-card:hover{background:#27272a}
+.tool-card.selected{background:#1e1b4b;border:1px solid #4f46e5}
+.tool-card input[type=checkbox]{display:none}
+.checkmark{width:20px;height:20px;border:2px solid #3f3f46;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.tool-card.selected .checkmark{background:#6366f1;border-color:#6366f1}
+.tool-card.selected .checkmark::after{content:'✓';color:#fff;font-size:12px;font-weight:700}
+.tool-info{flex:1}
+.tool-name{font-weight:600;font-size:.95rem;color:#f4f4f5}
+.tool-meta{display:flex;gap:.75rem;font-size:.8rem;color:#71717a;margin-top:.2rem}
+.tool-price{color:#a78bfa}
+.tool-roi{display:flex;align-items:center;gap:.2rem}
+.roi-bar{width:40px;height:5px;background:#27272a;border-radius:3px;overflow:hidden}
+.roi-fill{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);border-radius:3px}
+.summary-section{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,#0a0a0f 20%);padding:2rem 0 1rem}
+.summary-card{background:linear-gradient(135deg,#1e1b4b,#18181b);border:1px solid #4f46e5;border-radius:16px;padding:1.5rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;align-items:center}
+.stat{text-align:center}
+.stat-value{font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:.8rem;color:#71717a;margin-top:.25rem}
+.summary-title{grid-column:1/-1;font-size:1.1rem;font-weight:600;color:#a78bfa;text-align:center;padding-bottom:.5rem;border-bottom:1px solid #27272a}
+.footer{text-align:center;color:#52525b;font-size:.75rem;margin-top:2rem;padding-top:1rem;border-top:1px solid #1f1f23}
+.footer a{color:#6366f1;text-decoration:none}
+.empty-state{text-align:center;color:#52525b;font-style:italic;padding:1rem}
+@media(max-width:640px){h1{font-size:1.6rem}.categories{grid-template-columns:1fr}.summary-card{grid-template-columns:repeat(2,1fr);padding:1rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🚀 Solo Founder AI Toolkit</h1>
+<p class="subtitle">Build your $1M+ AI stack — pick your tools, see your costs & ROI instantly</p>
+<div class="categories" id="categories"></div>
+<div class="summary-section">
+<div class="summary-card" id="summary">
+<div class="summary-title">⚡ Your AI Stack</div>
+<div class="stat"><div class="stat-value" id="s-tools">0</div><div class="stat-label">Tools Selected</div></div>
+<div class="stat"><div class="stat-value" id="s-cost">$0</div><div class="stat-label">Monthly Cost</div></div>
+<div class="stat"><div class="stat-value" id="s-hours">0h</div><div class="stat-label">Hours Saved/mo</div></div>
+<div class="stat"><div class="stat-value" id="s-team">0</div><div class="stat-label">≈ Team Equivalent</div></div>
+</div>
+</div>
+<div class="footer">Inspired by <a href="https://fortune.com" target="_blank">Fortune</a>: Solo Founders Using AI (May 2026) · Built for builders who ship alone</div>
+</div>
+<script>
+const tools=[
+{name:"Cursor Pro",price:20,priceLabel:"$20/mo",category:"dev",scene:"AI code editor",roi:9,hours:60},
+{name:"Claude Pro",price:20,priceLabel:"$20/mo",category:"dev",scene:"Dev + Content",roi:9,hours:50},
+{name:"Vercel",price:20,priceLabel:"$20/mo",category:"dev",scene:"Deploy & hosting",roi:7,hours:15},
+{name:"ChatGPT Plus",price:20,priceLabel:"$20/mo",category:"content",scene:"Content strategy",roi:8,hours:40},
+{name:"Notion AI",price:10,priceLabel:"$10/mo",category:"content",scene:"Knowledge mgmt",roi:7,hours:20},
+{name:"Beehiiv",price:25,priceLabel:"$0–49/mo",category:"content",scene:"Newsletter",roi:7,hours:15},
+{name:"Make",price:9,priceLabel:"$9/mo",category:"auto",scene:"Workflow automation",roi:9,hours:45},
+{name:"Zapier",price:19.99,priceLabel:"$19.99/mo",category:"auto",scene:"App integrations",roi:8,hours:35},
+{name:"OpenClaw",price:47,priceLabel:"$47/mo",category:"auto",scene:"AI Agent automation",roi:9,hours:80},
+{name:"Intercom",price:39,priceLabel:"$39/mo",category:"support",scene:"Customer support",roi:8,hours:60},
+{name:"Midjourney",price:10,priceLabel:"$10/mo",category:"design",scene:"AI image generation",roi:8,hours:25},
+{name:"Framer",price:5,priceLabel:"$5/mo",category:"design",scene:"Website builder",roi:7,hours:20},
+{name:"Stripe",price:0,priceLabel:"2.9%+$0.30",category:"data",scene:"Payments & analytics",roi:8,hours:10},
+];
+const categories={dev:{icon:"💻",label:"Development"},content:{icon:"✍️",label:"Content & Strategy"},auto:{icon:"⚡",label:"Automation"},support:{icon:"🎧",label:"Customer Support"},design:{icon:"🎨",label:"Design"},data:{icon:"📊",label:"Data & Payments"}};
+const selected=new Set();
+function render(){
+const cont=document.getElementById('categories');
+cont.innerHTML='';
+Object.entries(categories).forEach(([key,cat])=>{
+const catTools=tools.filter(t=>t.category===key);
+if(!catTools.length)return;
+const div=document.createElement('div');
+div.className='category';
+div.innerHTML=`<div class="cat-header"><span>${cat.icon}</span>${cat.label}</div>`+catTools.map((t,i)=>{
+const idx=tools.indexOf(t);
+const sel=selected.has(idx);
+return `<div class="tool-card${sel?' selected':''}" data-idx="${idx}"><div class="checkmark"></div><div class="tool-info"><div class="tool-name">${t.name}</div><div class="tool-meta"><span class="tool-price">${t.priceLabel}</span><span>${t.scene}</span><span class="tool-roi">ROI <span class="roi-bar"><span class="roi-fill" style="width:${t.roi*10}%"></span></span></span></div></div></div>`;
+}).join('');
+cont.appendChild(div);
+});
+cont.querySelectorAll('.tool-card').forEach(card=>{
+card.addEventListener('click',()=>{
+const idx=parseInt(card.dataset.idx);
+selected.has(idx)?selected.delete(idx):selected.add(idx);
+render();
+});
+});
+updateSummary();
+}
+function updateSummary(){
+let cost=0,hours=0;
+selected.forEach(i=>{cost+=tools[i].price;hours+=tools[i].hours});
+const team=(hours/160).toFixed(1);
+document.getElementById('s-tools').textContent=selected.size;
+document.getElementById('s-cost').textContent='$'+cost.toFixed(0);
+document.getElementById('s-hours').textContent=hours+'h';
+document.getElementById('s-team').textContent=team;
+}
+render();
+</script>
+</body>
+</html>
