@@ -26,7 +26,8 @@ h1{text-align:center;font-size:2.2rem;background:linear-gradient(135deg,#6366f1,
 .tool-name{font-weight:600;font-size:.95rem;color:#f4f4f5}
 .tool-meta{display:flex;gap:.75rem;font-size:.8rem;color:#71717a;margin-top:.2rem}
 .tool-price{color:#a78bfa}
-.tool-roi{display:flex;align-items:center;gap:.2rem}
+.tool-roi{display:flex;align-items:center;gap:.4rem}
+.roi-num{color:#a78bfa;font-weight:700;font-size:.8rem;min-width:2rem}
 .roi-bar{width:40px;height:5px;background:#27272a;border-radius:3px;overflow:hidden}
 .roi-fill{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);border-radius:3px}
 .summary-section{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,#0a0a0f 20%);padding:2rem 0 1rem}
@@ -55,7 +56,7 @@ h1{text-align:center;font-size:2.2rem;background:linear-gradient(135deg,#6366f1,
 <div class="stat"><div class="stat-value" id="s-team">0</div><div class="stat-label">≈ Team Equivalent</div></div>
 </div>
 </div>
-<div class="footer">Inspired by <a href="https://fortune.com" target="_blank">Fortune</a>: Solo Founders Using AI (May 2026) · Built for builders who ship alone</div>
+<div class="footer">Inspired by <a href="https://fortune.com" target="_blank">Fortune</a>: Solo Founders Using AI (May 2026) · Built with 🦐 OpenClaw · Last updated May 26, 2026</div>
 </div>
 <script>
 const tools=[
@@ -86,7 +87,7 @@ div.className='category';
 div.innerHTML=`<div class="cat-header"><span>${cat.icon}</span>${cat.label}</div>`+catTools.map((t,i)=>{
 const idx=tools.indexOf(t);
 const sel=selected.has(idx);
-return `<div class="tool-card${sel?' selected':''}" data-idx="${idx}"><div class="checkmark"></div><div class="tool-info"><div class="tool-name">${t.name}</div><div class="tool-meta"><span class="tool-price">${t.priceLabel}</span><span>${t.scene}</span><span class="tool-roi">ROI <span class="roi-bar"><span class="roi-fill" style="width:${t.roi*10}%"></span></span></span></div></div></div>`;
+return `<div class="tool-card${sel?' selected':''}" data-idx="${idx}"><div class="checkmark"></div><div class="tool-info"><div class="tool-name">${t.name}</div><div class="tool-meta"><span class="tool-price">${t.priceLabel}</span><span>${t.scene}</span><span class="tool-roi"><span class="roi-num">${t.roi}x</span><span class="roi-bar"><span class="roi-fill" style="width:${t.roi*10}%"></span></span></span></div></div></div>`;
 }).join('');
 cont.appendChild(div);
 });
